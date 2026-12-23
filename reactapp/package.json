@@ -1,3 +1,15 @@
+"eslintConfig": {
+  "extends": [
+    "react-app",
+    "react-app/jest"
+  ]
+},
+"scripts": {
+  "start": "react-scripts start",
+  "build": "CI=false react-scripts build"
+}
+
+
 {
   "name": "reactapp",
   "version": "0.1.0",
