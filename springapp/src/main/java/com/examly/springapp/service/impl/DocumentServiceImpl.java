@@ -29,6 +29,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
 import org.springframework.web.multipart.MultipartFile;
+import java.util.stream.Collectors;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -598,7 +599,7 @@ public class DocumentServiceImpl implements DocumentService {
         List<Document> expiredDocs = (ownerId != null)
                 ? documentRepository.findExpiredRetentionByOwner(ownerId, today)
                 : documentRepository.findExpiredRetention(today);
-        return expiredDocs.stream().map(DocumentSummaryResponse::from).toList();
+        return expiredDocs.stream().map(DocumentSummaryResponse::from).collect(Collectors.toList());
     }
 
     @Override
