@@ -8,7 +8,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
+import java.util.stream.Collectors;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
@@ -69,7 +69,7 @@ public class FileIntegrityServiceImpl implements FileIntegrityService {
     @Override
     public Map<String, Object> runIntegrityScan() {
         List<Document> allDocs = documentRepository.findAll().stream()
-                .filter(d -> !d.isDeleted()).toList();
+                .filter(d -> !d.isDeleted()).collect(Collectors.toList());
 
         int intact = 0, compromised = 0, missing = 0, error = 0;
         List<Map<String, Object>> violations = new ArrayList<>();
